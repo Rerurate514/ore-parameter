@@ -1,4 +1,5 @@
 enum ThemeMode {
   light,
-  dark
+  dark,
+  system
 }

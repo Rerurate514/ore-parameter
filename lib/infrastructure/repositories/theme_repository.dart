@@ -22,7 +22,7 @@ class ThemeRepositoryImpl implements IThemeRepository {
   @override
   Future<ThemeMode> loadThemeMode() async {
     final mode = prefs.getInt(SharedPrefsKeys.themeMode.name);
-    return mode != null ? ThemeMode.values[mode] : ThemeMode.light;
+    return mode != null ? ThemeMode.values[mode] : ThemeMode.system;
   }
 
   @override
