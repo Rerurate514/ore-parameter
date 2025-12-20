@@ -27,6 +27,6 @@ class ThemeRepositoryImpl implements IThemeRepository {
 
   @override
   Future<void> saveThemeMode(ThemeMode mode) async {
-    final theme = prefs.setInt(SharedPrefsKeys.themeMode.name, mode.index);
+    prefs.setInt(SharedPrefsKeys.themeMode.name, mode.index);
   }
 }
