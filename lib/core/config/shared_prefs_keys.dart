@@ -1,3 +1,4 @@
 enum SharedPrefsKeys {
-  parameter
+  parameter,
+  themeMode
 }
