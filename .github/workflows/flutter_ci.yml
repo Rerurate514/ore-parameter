@@ -1,0 +1,43 @@
+name: Flutter CI
+on:
+  push:
+    branches:
+      - master
+      - develop
+  pull_request:
+    branches:
+      - master
+      - develop
+jobs:
+  build:
+    name: Flutter Analyze and Test
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup Java
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+    
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2.16.0
+      with:
+        channel: 'stable'
+    
+    - name: Clean Flutter build
+      run: flutter clean
+    
+    - name: Install dependencies
+      run: flutter pub get
+    
+    - name: Generate code with build_runner
+      run: flutter pub run build_runner build --delete-conflicting-outputs
+    
+    - name: Run linter
+      run: flutter analyze
+    
+    - name: Run tests with coverage
+      run: flutter test --verbose --coverage --coverage-path=coverage/lcov.info
