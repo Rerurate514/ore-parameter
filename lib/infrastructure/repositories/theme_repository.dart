@@ -5,6 +5,8 @@ import 'package:ore_parameter/infrastructure/core/providers/shared_prefs_provide
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+part 'theme_repository.g.dart';
+
 @riverpod
 IThemeRepository themeRepository (Ref ref) {
   return ThemeRepositoryImpl(
