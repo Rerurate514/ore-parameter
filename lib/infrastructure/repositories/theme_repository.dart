@@ -1,5 +1,5 @@
+import 'package:flutter/material.dart';
 import 'package:ore_parameter/core/config/shared_prefs_keys.dart';
-import 'package:ore_parameter/core/config/theme_mode.dart';
 import 'package:ore_parameter/domain/repositories/theme_repository_interface.dart';
 import 'package:ore_parameter/infrastructure/core/providers/shared_prefs_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
